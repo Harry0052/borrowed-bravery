@@ -1,0 +1,57 @@
+{
+	"title": "Borrowed Bravery",
+	"sweeps": [
+		{"label": "Every room can be finished, and its puzzle is needed (content report)", "file": "docs/room_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every room can be finished"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Coyote time and jump buffering reliable.",
+			"how": "A jump pressed up to the coyote time after walking off a ledge still jumps (and not after); one pressed up to the buffer time before landing happens on landing. The motor runs on a fixed step, and the jump is the same height at 30, 60 and 120 steps a second.",
+			"tests": ["test_room.gd::test_t01_coyote_time_and_the_jump_buffer"],
+			"bot": ["jumping while the other thumb walks: both work", "up on the books"]},
+		{"id": "T02", "text": "Mobile buttons do not overlap.",
+			"how": "The buttons are laid out by one function, checked at six screen sizes, three sets of notch insets, and normal and larger controls: none overlap, each is at least 52 px (64 px or more on phones), all sit inside the safe area, and each touch belongs to exactly one button. On the real screen, the play-test bot checks the layout in use, the pause button and the room's name and counts.",
+			"tests": ["test_room.gd::test_t02_the_on_screen_buttons_never_overlap"],
+			"bot": ["normal controls: the on-screen buttons don't overlap", "normal controls: the buttons are big enough", "larger controls: the on-screen buttons don't overlap", "larger controls: the buttons are big enough"]},
+		{"id": "T03", "text": "Respawn resets levers.",
+			"tests": ["test_room.gd::test_t03_a_respawn_puts_every_pencil_and_cube_back", "test_room.gd::test_random_input_never_breaks_a_room"],
+			"bot": ["the push button topples the pencil", "and the ruler falls into a bridge", "the pencil stands and the ruler is up again"]},
+		{"id": "T04", "text": "Checkpoints persist within run.",
+			"how": "A cheese flag holds for the rest of the room, never moves backwards, and is saved with the run the moment it is touched, so the room carries on from it after a restart.",
+			"tests": ["test_room.gd::test_t04_cheese_flags_are_kept_for_the_run", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["back at the cheese flag", "the run's cheese flag is on disk"]},
+		{"id": "T05", "text": "Cat has readable detection radius.",
+			"how": "A cat sees exactly as far as the ring drawn around it (the drawing reads the same number), checked either side of the ring. It always winds up for long enough to step out, and can't see into a hiding place. On screen, the play-test bot samples the drawn ring where the rules say it reaches. Duchess's reach is a red band, or a red edge glow while she is behind.",
+			"tests": ["test_room.gd::test_t05_the_cat_sees_exactly_as_far_as_its_ring"],
+			"bot": ["the ring is drawn at exactly the distance the cat sees", "Duchess wakes and gives chase"]},
+		{"id": "T06", "text": "Each level has valid completion path.",
+			"how": "Every room is played by its reference route through the real simulation, with no tools and with both. It reaches the exit, every button and every cheese flag, without a fall. The same route without its pushes fails, so each puzzle is needed. The play-test bot also finishes all three rooms on screen.",
+			"tests": ["test_room.gd::test_t06_every_room_can_be_finished", "test_room.gd::test_the_house_progresses_and_crafts"],
+			"bot": ["the bedroom is done (T06)", "the study is done (T06)", "the kitchen is done (T06)"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["a new player is offered PLAY"]},
+		{"case": "First tutorial", "how": "The guide shows two steps (walk, jump onto the books); the third interaction, pushing the pencil, is on Tilly's card. It ends at the first cheese flag.", "bot": ["the first room is guided", "the guide: hold the arrow to walk", "the guide: tap to jump", "the guide stepped aside at the first cheese flag"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification is sent in a room. All held touches are let go. A real call needs a device.", "bot": ["the run's cheese flag is on disk"]},
+		{"case": "App background then resume", "bot": ["the run's cheese flag is on disk"], "tests": ["test_kit.gd::test_flush_saves_every_change_even_without_commit", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "how": "A pencil can only be pushed once; a cheese flag gives its piece once; a button is collected once; random presses and jumps are part of the soak and the random-input test.", "tests": ["test_room.gd::test_the_house_progresses_and_crafts", "test_room.gd::test_random_input_never_breaks_a_room"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A thumb sliding off an arrow onto the other switches direction; lifting it anywhere lets go. The soak drags touches past the edges of the screen.", "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Landscape (both ways round) is locked in the project settings. Layouts are checked from 16:9 phones to a 4:3 tablet.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "The room runs on a fixed 1/60 s step whatever the frame rate; the jump is the same height at 30, 60 and 120 steps a second.", "tests": ["test_room.gd::test_t01_coyote_time_and_the_jump_buffer"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "the larger-controls toggle switches on"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_room.gd::test_a_damaged_save_is_repaired"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "Finishing a room again is never a first; a cheese flag's piece is given once, ever.", "tests": ["test_room.gd::test_the_house_progresses_and_crafts"]},
+		{"case": "Launch on small screen", "bot_label": "640x360"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: ninety seconds of random walking, jumping and pushing, four times in every room (with and without tools). The checks: Sir Crumb's position stays finite, and he is never inside a wall.", "tests": ["test_room.gd::test_random_input_never_breaks_a_room"]},
+		{"case": "Tools", "how": "The Button Shield turns one pounce aside after each cheese flag; the Spool Glider slows a fall while jump is held.", "tests": ["test_room.gd::test_t05_the_cat_sees_exactly_as_far_as_its_ring", "test_room.gd::test_the_glider_falls_gently"], "bot": ["both tools crafted with real taps"]}
+	],
+	"not_tested": [
+		"Play on a physical phone with real thumbs, and watching new players.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation between the two landscape directions, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

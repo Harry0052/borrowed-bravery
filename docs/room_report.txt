@@ -1,0 +1,7 @@
+Borrowed Bravery content report: every room, played by its reference route.
+
+  The Bedroom  OK    finished in 21.9 s; buttons 3 of 3; cheese flags 2 of 2; with both tools: finished; without the puzzle: blocked
+  The Study    OK    finished in 18.1 s; buttons 3 of 3; cheese flags 2 of 2; with both tools: finished; without the puzzle: blocked
+  The Kitchen  OK    finished in 14.9 s; buttons 3 of 3; cheese flags 2 of 2; with both tools: finished; without the puzzle: blocked
+
+RESULT: every room can be finished, collecting every button, and every puzzle is needed

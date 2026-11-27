@@ -1,0 +1,38 @@
+{
+ "_comment": "Movement in pixels and seconds (a tile is 32). The jump reaches about 3.3 tiles up and 4.3 across; coyote time and the jump buffer forgive a late or early press (blueprint T01).",
+ "gravity": 1800.0,
+ "jump_speed": 620.0,
+ "jump_cut": 0.45,
+ "run_speed": 190.0,
+ "ground_accel": 2400.0,
+ "air_accel": 1700.0,
+ "max_fall": 900.0,
+ "glide_fall": 110.0,
+ "coyote": 0.1,
+ "buffer": 0.12,
+ "half_width": 10.0,
+ "height": 20.0,
+ "death_secs": 0.9,
+ "act_reach": 14.0,
+ "lever_reach": 44.0,
+ "tilt_secs": 0.6,
+ "cat_windup": 0.75,
+ "cat_cool": 1.4,
+ "cat_reach_scale": 1.1,
+ "shield_stun": 2.0,
+ "knockback": 220.0,
+ "tools": [
+  {
+   "id": "shield",
+   "name": "Button Shield",
+   "cost": 2,
+   "text": "A coat button, buckled on. Turns a cat's paw aside once after every checkpoint."
+  },
+  {
+   "id": "glider",
+   "name": "Spool Glider",
+   "cost": 3,
+   "text": "Thread and a bottle cap. Hold jump while falling to float down gently."
+  }
+ ]
+}
